@@ -1,4 +1,4 @@
-# Copyright 1999-2021 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 # Source overlay: https://github.com/BlueManCZ/edgets
@@ -8,7 +8,7 @@ inherit desktop unpacker xdg
 
 DESCRIPTION="Application for tracking your sporting activities."
 HOMEPAGE="https://github.com/ssaring/sportstracker"
-SRC_URI="${HOMEPAGE}/releases/download/SportsTracker-${PV}/sportstracker_${PV}-1_amd64.deb -> ${P}.deb"
+SRC_URI="${HOMEPAGE}/releases/download/SportsTracker-${PV}/sportstracker_${PV}_amd64.deb -> ${P}.deb"
 
 LICENSE="GPL-2"
 SLOT="0"
