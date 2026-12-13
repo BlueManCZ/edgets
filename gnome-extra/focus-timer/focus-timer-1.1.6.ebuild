@@ -45,7 +45,7 @@ BDEPEND="
 "
 
 src_prepare() {
-	xdg_src_prepare
+	default
 
 	# gtk4-layer-shell is detected automagically, make it follow the USE flag
 	if use layer-shell; then
