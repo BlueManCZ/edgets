@@ -15,8 +15,9 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="-* ~amd64"
 RESTRICT="bindist mirror"
-IUSE="appindicator doc libnotify"
+IUSE="doc libnotify"
 
+# Tray icon uses Electron's built-in StatusNotifierItem support; no libappindicator needed.
 RDEPEND="app-accessibility/at-spi2-core
 	app-crypt/libsecret
 	dev-libs/expat
@@ -34,7 +35,6 @@ RDEPEND="app-accessibility/at-spi2-core
 	x11-libs/libXScrnSaver
 	x11-libs/libXtst
 	x11-misc/xdg-utils
-	appindicator? ( dev-libs/libappindicator )
 	libnotify? ( x11-libs/libnotify )"
 
 QA_PREBUILT="*"
