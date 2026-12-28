@@ -9,13 +9,15 @@ inherit unpacker xdg
 
 DESCRIPTION="Tidal on Electron with widevine(hifi) support"
 HOMEPAGE="https://github.com/Mastermindzh/tidal-hifi"
-SRC_URI="https://github.com/Mastermindzh/tidal-hifi/releases/download/${PV}/tidal-hifi_${PV}_amd64.deb -> ${P}.deb"
+SRC_URI="https://github.com/Mastermindzh/tidal-hifi/releases/download/${PV}/tidal-hifi_${PV}_amd64.deb -> ${PN}-${PV}.deb"
 
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="-* ~amd64"
 RESTRICT="bindist mirror"
-IUSE="appindicator doc libnotify"
+# Bundled Electron uses D-Bus StatusNotifierItem directly with a GTK tray
+# fallback, so no AppIndicator library is required.
+IUSE="doc libnotify"
 
 RDEPEND="app-accessibility/at-spi2-core
 	app-crypt/libsecret
@@ -25,7 +27,6 @@ RDEPEND="app-accessibility/at-spi2-core
 	x11-libs/libXScrnSaver
 	x11-libs/libXtst
 	x11-misc/xdg-utils
-	appindicator? ( dev-libs/libappindicator )
 	libnotify? ( x11-libs/libnotify )"
 
 QA_PREBUILT="*"
